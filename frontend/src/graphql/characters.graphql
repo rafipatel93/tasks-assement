@@ -1,0 +1,26 @@
+query GetCharacters($filter: FilterCharacterInput) {
+  characters(filter: $filter) {
+    id
+    image
+    name
+    status
+    gender
+    description
+    createdAt
+    updatedAt
+  }
+}
+
+query GetCharacter($id: Int!) {
+  character(id: $id) {
+    id
+    image
+    name
+    status
+    gender
+    description
+    createdAt
+    updatedAt
+  }
+}
+

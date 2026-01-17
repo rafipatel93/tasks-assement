@@ -1,0 +1,26 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Character Model
+// Note: SQLite doesn't support enums, so status and gender are stored as strings
+// Valid status values: ALIVE, DEAD, UNKNOWN
+// Valid gender values: MALE, FEMALE, UNKNOWN
+model Character {
+  id          Int      @id @default(autoincrement())
+  image       String
+  name        String
+  status      String // ALIVE, DEAD, UNKNOWN
+  gender      String // MALE, FEMALE, UNKNOWN
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
